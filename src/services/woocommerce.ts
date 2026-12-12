@@ -54,16 +54,12 @@ interface RawWooProduct {
 }
 
 function resolveStoreApiBase(): string {
-  // Local Vite development and Vercel deployments use a same-origin rewrite.
-  // This avoids browser CORS restrictions when requesting the WooCommerce API.
-  // Static deployments on cPanel continue to call the public Store API directly.
-  const isDev = Boolean(import.meta.env && import.meta.env.DEV);
-  const isVercelDeployment =
-    typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
-
-  return isDev || isVercelDeployment
-    ? '/wc-store-proxy'
-    : APP_CONFIG.WC_STORE_API_BASE;
+  // The sales app is hosted on Vercel, including when accessed through the
+  // custom domain sales.kharidit.com (whose DNS is managed in cPanel).
+  // Always use Vercel's same-origin rewrite so the browser never calls
+  // kharidit.com directly and does not depend on cross-origin CORS headers.
+  // Vite's development proxy handles the same path during local development.
+  return '/wc-store-proxy';
 }
 
 function classifyFetchError(err: unknown): CatalogFetchError {
