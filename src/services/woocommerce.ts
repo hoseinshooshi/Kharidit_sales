@@ -54,10 +54,16 @@ interface RawWooProduct {
 }
 
 function resolveStoreApiBase(): string {
-  // In local Vite development, proxy through /wc-store-proxy to inspect live kharidit.com data
-  // In production cPanel static builds, query the public kharidit.com Store API directly
+  // Local Vite development and Vercel deployments use a same-origin rewrite.
+  // This avoids browser CORS restrictions when requesting the WooCommerce API.
+  // Static deployments on cPanel continue to call the public Store API directly.
   const isDev = Boolean(import.meta.env && import.meta.env.DEV);
-  return isDev ? '/wc-store-proxy' : APP_CONFIG.WC_STORE_API_BASE;
+  const isVercelDeployment =
+    typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+
+  return isDev || isVercelDeployment
+    ? '/wc-store-proxy'
+    : APP_CONFIG.WC_STORE_API_BASE;
 }
 
 function classifyFetchError(err: unknown): CatalogFetchError {
