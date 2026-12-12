@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/wc-store-proxy/:path*",
+      "destination": "https://kharidit.com/wp-json/wc/store/v1/:path*"
+    }
+  ]
+}
