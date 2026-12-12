@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Prevent parent WordPress rules from intercepting subdomain static files
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Route all SPA paths cleanly to the local index.html in this directory
+  RewriteRule ^ index.html [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Prevent search engines from indexing transient query parameter URLs
+  Header set X-Robots-Tag "index, follow, noarchive"
+</IfModule>

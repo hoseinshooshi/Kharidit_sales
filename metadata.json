@@ -1,0 +1,6 @@
+{
+  "name": "درخواست پیش‌فاکتور | خریدیت",
+  "description": "سامانه درخواست پیش‌فاکتور خریدیت؛ تجهیزات شبکه و زیرساخت موردنیاز خود را انتخاب کنید و درخواست خود را برای کارشناسان فروش ارسال کنید.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

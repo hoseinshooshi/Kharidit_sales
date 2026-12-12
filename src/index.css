@@ -1,0 +1,47 @@
+@import "@fontsource/lalezar/400.css";
+@import "@fontsource/markazi-text/400.css";
+@import "@fontsource/markazi-text/500.css";
+@import "@fontsource/markazi-text/600.css";
+@import "@fontsource/markazi-text/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lalezar", system-ui, sans-serif;
+  --font-sans: "Markazi Text", system-ui, -apple-system, sans-serif;
+  --color-brand-blue: #005A8D;
+  --color-brand-blue-dark: #00466E;
+  --color-brand-orange: #F48221;
+  --color-brand-orange-dark: #D96B0F;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
