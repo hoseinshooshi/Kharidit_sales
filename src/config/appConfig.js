@@ -1,13 +1,9 @@
 /**
  * تنظیمات مرکزی سامانه درخواست پیش‌فاکتور خرید آی‌تی
  * Central configuration for Kharidit Sales Proforma Request Portal.
- *
- * مالک محترم سایت:
- * لطفاً پیش از انتشار نهایی روی هاست، شماره موبایل و شماره واتساپ مدیر فروش را
- * در مقادیر زیر وارد نمایید (مثال: "09123456789" و "989123456789").
  */
-export const SALES_MANAGER_PHONE = "";
-export const SALES_MANAGER_WHATSAPP = "";
+export const SALES_MANAGER_PHONE = "09123335895";
+export const SALES_MANAGER_WHATSAPP = "989123335895";
 
 export const APP_CONFIG = {
   SALES_MANAGER_PHONE,
