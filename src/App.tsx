@@ -449,14 +449,27 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-5 text-center text-sm text-slate-500">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
-          <span>سامانه مستقل درخواست پیش‌فاکتور خرید آی‌تی</span>
-          <a
-            href={APP_CONFIG.MAIN_SITE_URL}
-            className="font-medium text-[#005A8D] hover:underline"
-          >
-            فروشگاه تجهیزات شبکه و سرور خرید آی‌تی (kharidit.com)
-          </a>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>سامانه مستقل درخواست پیش‌فاکتور خرید آی‌تی</span>
+            <a
+              href={APP_CONFIG.MAIN_SITE_URL}
+              className="font-medium text-[#005A8D] hover:underline"
+            >
+              فروشگاه تجهیزات شبکه و سرور خرید آی‌تی (kharidit.com)
+            </a>
+          </div>
+          <p className="mt-4 border-t border-slate-100 pt-3 text-center text-xs text-slate-400">
+            طراحی و توسعه توسط{' '}
+            <a
+              href="https://hoseinshooshiportfolio.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#005A8D] transition-colors hover:underline"
+            >
+              حسین شوشی
+            </a>
+          </p>
         </div>
       </footer>
     </div>
