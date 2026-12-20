@@ -1,10 +1,11 @@
 import { AlertTriangle, CheckCircle2, Loader2, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { APP_CONFIG } from './config/appConfig.js';
 import { CustomerForm } from './components/CustomerForm';
 import { CustomerTypeSelector } from './components/CustomerTypeSelector';
 import { FinalActions } from './components/FinalActions';
 import { Hero } from './components/Hero';
+import { PriceVolatilityNotice } from './components/PriceVolatilityNotice';
 import { Navbar } from './components/Navbar';
 import { ProductCatalog } from './components/ProductCatalog';
 import { ProjectInformation } from './components/ProjectInformation';
@@ -112,6 +113,8 @@ export default function App() {
   const [draft, setDraft] = useState<ProformaDraftState>(() => loadDraftFromStorage());
   const [maxVisitedStep, setMaxVisitedStep] = useState<number>(() => draft.currentStep);
   const [importBanner, setImportBanner] = useState<UrlImportBanner | null>(null);
+  const [showPriceNotice, setShowPriceNotice] = useState(false);
+  const closePriceNotice = useCallback(() => setShowPriceNotice(false), []);
   const workspaceRef = useRef<HTMLDivElement | null>(null);
   const importHandledRef = useRef(false);
 
@@ -123,6 +126,28 @@ export default function App() {
       // Ignore storage quota errors gracefully
     }
   }, [draft]);
+
+  // Show the pricing reminder once per browser tab session.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    try {
+      if (window.sessionStorage.getItem('kharidit-price-notice-seen-v1') === '1') return;
+    } catch {
+      // Continue without session persistence if storage is unavailable.
+    }
+
+    const timer = window.setTimeout(() => {
+      setShowPriceNotice(true);
+      try {
+        window.sessionStorage.setItem('kharidit-price-notice-seen-v1', '1');
+      } catch {
+        // The notice remains usable even when storage is unavailable.
+      }
+    }, 1800);
+
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Auto-import product(s) passed via URL (?product_id=...&quantity=...) from main kharidit.com store
   useEffect(() => {
@@ -472,6 +497,12 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      <PriceVolatilityNotice
+        open={showPriceNotice}
+        onClose={closePriceNotice}
+        phone={APP_CONFIG.SALES_MANAGER_PHONE}
+      />
     </div>
   );
 }
