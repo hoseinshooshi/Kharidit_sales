@@ -31,7 +31,7 @@ export function PriceVolatilityNotice({
 
   if (!open) return null;
 
-  const telHref = `tel:${phone.replace(/[^\\d+]/g, '')}`;
+  const telHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
 
   return (
     <div
